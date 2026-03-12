@@ -27,3 +27,4 @@ script = ExtResource("4_1bvp3")
 unique_name_in_owner = true
 script = ExtResource("5_lquwl")
 tile_map = NodePath("../Ground")
+map_width = 208
