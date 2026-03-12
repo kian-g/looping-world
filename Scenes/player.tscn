@@ -4,13 +4,26 @@
 [ext_resource type="Texture2D" uid="uid://c8dpsevjook5g" path="res://Resources/Sprites/player.png" id="2_i3pqv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4flbx"]
-size = Vector2(16, 16)
+size = Vector2(12, 12)
 
-[node name="Player" type="CharacterBody2D" unique_id=1756207958]
+[node name="Player" type="CharacterBody2D" unique_id=1756207958 node_paths=PackedStringArray("buffer_timer", "coyote_timer")]
 script = ExtResource("1_onrkg")
+speed = 100.0
+jump_velocity = -275.0
+buffer_timer = NodePath("JumpBuffer")
+coyote_timer = NodePath("CoyoteTime")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1016618246]
 texture = ExtResource("2_i3pqv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=262520281]
+position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_4flbx")
+
+[node name="JumpBuffer" type="Timer" parent="." unique_id=105703494]
+wait_time = 0.1
+one_shot = true
+
+[node name="CoyoteTime" type="Timer" parent="." unique_id=1416602106]
+wait_time = 0.1
+one_shot = true
