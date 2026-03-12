@@ -1,23 +1,13 @@
 [gd_scene format=3 uid="uid://be1pceuftoor4"]
 
-[ext_resource type="PackedScene" uid="uid://cmkgnghmtp5uv" path="res://player.tscn" id="1_ig7tw"]
-[ext_resource type="Texture2D" uid="uid://c8dl1ecbkud4a" path="res://tileset.png" id="2_0xm2m"]
-[ext_resource type="Script" uid="uid://dlpjwgex3jr21" path="res://camera_control.gd" id="4_1bvp3"]
-[ext_resource type="Script" uid="uid://bjf7rg353eruk" path="res://chunk_manager.gd" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cmkgnghmtp5uv" path="res://Scenes/player.tscn" id="1_ig7tw"]
+[ext_resource type="TileSet" uid="uid://dgpmluseg4t4d" path="res://Resources/Tilesets/ground.tres" id="2_1bvp3"]
+[ext_resource type="Script" uid="uid://dlpjwgex3jr21" path="res://Scripts/camera_control.gd" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://bjf7rg353eruk" path="res://Scripts/chunk_manager.gd" id="5_lquwl"]
 
 [sub_resource type="GDScript" id="GDScript_1bvp3"]
 script/source = "extends Node2D
 "
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h2yge"]
-texture = ExtResource("2_0xm2m")
-0:0/0 = 0
-1:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_1bvp3"]
-sources/0 = SubResource("TileSetAtlasSource_h2yge")
 
 [node name="Main" type="Node2D" unique_id=1837618447]
 script = SubResource("GDScript_1bvp3")
@@ -27,7 +17,7 @@ unique_name_in_owner = true
 position = Vector2(157, -107)
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1278558693]
-tile_set = SubResource("TileSet_1bvp3")
+tile_set = ExtResource("2_1bvp3")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=656623170]
 position = Vector2(159, -37)
