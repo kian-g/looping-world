@@ -28,3 +28,5 @@ unique_name_in_owner = true
 script = ExtResource("5_lquwl")
 tile_map = NodePath("../Ground")
 map_width = 208
+
+[connection signal="chunk_changed" from="ChunkManager" to="Player" method="_on_chunk_manager_chunk_changed"]

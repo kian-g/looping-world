@@ -22,6 +22,9 @@ var terrain_noise := FastNoiseLite.new()
 var chunks := { } # Format: { Vector2i: bool }
 var last_chunk_x = null
 
+# --- Signals ---
+signal chunk_changed(new_chunk_id: int)
+
 
 func _ready() -> void:
 	terrain_noise.seed = randi()
@@ -30,12 +33,17 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	# TODO: Currently calculating the chunk the player is in twice. Fix.
+
 	var player_pos: Vector2 = player.global_position
+
 	var current_chunk_x: int = floor(player_pos.x / (CHUNK_SIZE * tile_size))
 
 	if current_chunk_x != last_chunk_x:
-		update_chunks(current_chunk_x)
 		last_chunk_x = current_chunk_x
+		update_chunks(current_chunk_x)
+
+		chunk_changed.emit(get_unique_chunk_from_x(player_pos.x))
 
 
 func update_chunks(current_chunk_x: int):
@@ -88,7 +96,9 @@ func get_surface_y(x: int) -> int:
 
 func get_unique_chunk_from_x(global_x: float) -> int:
 	var absolute_chunk = floor(global_x / (CHUNK_SIZE * tile_size))
-	var chunks_per_loop = map_width / CHUNK_SIZE
+
+	# divide by float so debugger knows we know we are losing decimal places
+	var chunks_per_loop: int = int(map_width / float(CHUNK_SIZE))
 
 	# wrap the index so it stays within [0, chunks_per_loop - 1]
 	return posmod(int(absolute_chunk), chunks_per_loop)

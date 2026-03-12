@@ -12,3 +12,7 @@ func _physics_process(_delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	move_and_slide()
+
+
+func _on_chunk_manager_chunk_changed(new_chunk_id: int) -> void:
+	print("Player in chunk: ", new_chunk_id)
