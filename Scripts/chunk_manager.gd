@@ -1,5 +1,7 @@
 extends Node2D
 
+class_name ChunkManager
+
 # --- Constants ---
 const CHUNK_SIZE: int = 16
 
@@ -98,7 +100,11 @@ func get_unique_chunk_from_x(global_x: float) -> int:
 	var absolute_chunk = floor(global_x / (CHUNK_SIZE * tile_size))
 
 	# divide by float so debugger knows we know we are losing decimal places
-	var chunks_per_loop: int = int(map_width / float(CHUNK_SIZE))
+	var chunks_per_loop: int = get_total_chunks()
 
 	# wrap the index so it stays within [0, chunks_per_loop - 1]
 	return posmod(int(absolute_chunk), chunks_per_loop)
+
+
+func get_total_chunks() -> int:
+	return int(map_width / float(CHUNK_SIZE))
