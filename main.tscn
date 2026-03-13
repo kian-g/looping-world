@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cmkgnghmtp5uv" path="res://Scenes/player.tscn" id="1_ig7tw"]
 [ext_resource type="TileSet" uid="uid://dgpmluseg4t4d" path="res://Resources/Tilesets/ground.tres" id="2_1bvp3"]
 [ext_resource type="Script" uid="uid://dlpjwgex3jr21" path="res://Scripts/camera_control.gd" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://ddy3fyc2yxubs" path="res://Scripts/terrain_destruction_manager.gd" id="5_4c57u"]
 [ext_resource type="Script" uid="uid://ce2gd7wdsjwki" path="res://Scripts/minimap_ui.gd" id="5_5vw27"]
 [ext_resource type="PackedScene" uid="uid://cquhm3gli5y8p" path="res://Scenes/minimap.tscn" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://mb2mn1wsldk5" path="res://Resources/Sprites/ui_overlay.png" id="5_272bh"]
@@ -11,6 +12,7 @@
 
 [sub_resource type="GDScript" id="GDScript_1bvp3"]
 script/source = "extends Node2D
+class_name WorldW
 "
 
 [sub_resource type="Curve" id="Curve_5vw27"]
@@ -37,12 +39,20 @@ script = ExtResource("5_lquwl")
 tile_map = NodePath("../Ground")
 generator = NodePath("../TerrainGenerator")
 
-[node name="TerrainGenerator" type="Node" parent="." unique_id=750264765]
+[node name="TerrainGenerator" type="Node" parent="." unique_id=750264765 node_paths=PackedStringArray("destruction_manager")]
 script = ExtResource("5_kek77")
+destruction_manager = NodePath("../TerrainDestructionManager")
 map_depth = 100
+map_width = 48
 cave_probability = SubResource("Curve_5vw27")
 stone_probability = SubResource("Curve_kek77")
 metadata/_custom_type_script = "uid://bm2xrdodxyjau"
+
+[node name="TerrainDestructionManager" type="Node" parent="." unique_id=739746548 node_paths=PackedStringArray("tilemap", "terrain_generator")]
+script = ExtResource("5_4c57u")
+tilemap = NodePath("../Ground")
+terrain_generator = NodePath("../TerrainGenerator")
+metadata/_custom_type_script = "uid://ddy3fyc2yxubs"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1404872802]
 layer = 10
@@ -68,7 +78,7 @@ position = Vector2(160, 90)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=656623170 node_paths=PackedStringArray("target")]
 script = ExtResource("4_1bvp3")
 target = NodePath("../Player")
-ignore_constraints = true
 
+[connection signal="mine" from="Player" to="TerrainDestructionManager" method="_on_player_mine"]
 [connection signal="chunk_changed" from="ChunkManager" to="Player" method="_on_chunk_manager_chunk_changed"]
 [connection signal="chunk_changed" from="ChunkManager" to="CanvasLayer/MinimapUI/Minimap" method="_on_chunk_manager_chunk_changed"]

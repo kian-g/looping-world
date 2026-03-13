@@ -6,6 +6,8 @@ extends CharacterBody2D
 @export var buffer_timer: Timer
 @export var coyote_timer: Timer
 
+signal mine(global_mouse_pos: Vector2, damage: int)
+
 var gravity: int = ProjectSettings.get_setting("physics/2d/default_gravity")
 var was_on_floor: bool = false
 
@@ -42,3 +44,12 @@ func execute_jump() -> void:
 	velocity.y = jump_velocity
 	buffer_timer.stop()
 	coyote_timer.stop() # ensure player can't jump again mid-air
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("mine_block"):
+		mine_block(get_global_mouse_position())
+
+
+func mine_block(pos: Vector2) -> void:
+	mine.emit(pos, 10)
