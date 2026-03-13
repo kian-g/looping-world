@@ -24,10 +24,6 @@ script = SubResource("GDScript_1bvp3")
 unique_name_in_owner = true
 position = Vector2(157, -107)
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=656623170]
-position = Vector2(0, 8)
-script = ExtResource("4_1bvp3")
-
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1278558693]
 tile_set = ExtResource("2_1bvp3")
 
@@ -63,6 +59,10 @@ texture = ExtResource("5_272bh")
 
 [node name="Minimap" parent="CanvasLayer/MinimapUI" unique_id=1168134264 instance=ExtResource("5_7mycd")]
 position = Vector2(160, 90)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=656623170 node_paths=PackedStringArray("target")]
+script = ExtResource("4_1bvp3")
+target = NodePath("../Player")
 
 [connection signal="chunk_changed" from="ChunkManager" to="Player" method="_on_chunk_manager_chunk_changed"]
 [connection signal="chunk_changed" from="ChunkManager" to="CanvasLayer/MinimapUI/Minimap" method="_on_chunk_manager_chunk_changed"]
