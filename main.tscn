@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cmkgnghmtp5uv" path="res://Scenes/player.tscn" id="1_ig7tw"]
 [ext_resource type="TileSet" uid="uid://dgpmluseg4t4d" path="res://Resources/Tilesets/ground.tres" id="2_1bvp3"]
 [ext_resource type="Script" uid="uid://dlpjwgex3jr21" path="res://Scripts/camera_control.gd" id="4_1bvp3"]
-[ext_resource type="Script" uid="uid://ce2gd7wdsjwki" path="res://minimap_ui.gd" id="5_5vw27"]
+[ext_resource type="Script" uid="uid://ce2gd7wdsjwki" path="res://Scripts/minimap_ui.gd" id="5_5vw27"]
 [ext_resource type="PackedScene" uid="uid://cquhm3gli5y8p" path="res://Scenes/minimap.tscn" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://mb2mn1wsldk5" path="res://Resources/Sprites/ui_overlay.png" id="5_272bh"]
 [ext_resource type="Script" uid="uid://bm2xrdodxyjau" path="res://Scripts/terrain_generator.gd" id="5_kek77"]
@@ -17,12 +17,16 @@ script/source = "extends Node2D
 _data = [Vector2(0.1682243, 0), 0.0, 0.0, 0, 0, Vector2(0.19392523, 0.38684106), 0.0, 0.0, 0, 0, Vector2(1, 0.39714622), 0.0, 0.0, 0, 0]
 point_count = 3
 
+[sub_resource type="Curve" id="Curve_kek77"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.1794872, 0.65653276), 0.0, 0.0, 0, 0, Vector2(0.47649574, 0.6659428), 0.0, 0.0, 0, 0, Vector2(0.8846154, 0.72710824), 0.0, 0.0, 0, 0, Vector2(0.923077, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 6
+
 [node name="Main" type="Node2D" unique_id=1837618447]
 script = SubResource("GDScript_1bvp3")
 
 [node name="Player" parent="." unique_id=1756207958 instance=ExtResource("1_ig7tw")]
 unique_name_in_owner = true
-position = Vector2(157, -107)
+position = Vector2(0, -50)
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1278558693]
 tile_set = ExtResource("2_1bvp3")
@@ -37,6 +41,7 @@ generator = NodePath("../TerrainGenerator")
 script = ExtResource("5_kek77")
 map_depth = 100
 cave_probability = SubResource("Curve_5vw27")
+stone_probability = SubResource("Curve_kek77")
 metadata/_custom_type_script = "uid://bm2xrdodxyjau"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1404872802]
@@ -63,6 +68,7 @@ position = Vector2(160, 90)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=656623170 node_paths=PackedStringArray("target")]
 script = ExtResource("4_1bvp3")
 target = NodePath("../Player")
+ignore_constraints = true
 
 [connection signal="chunk_changed" from="ChunkManager" to="Player" method="_on_chunk_manager_chunk_changed"]
 [connection signal="chunk_changed" from="ChunkManager" to="CanvasLayer/MinimapUI/Minimap" method="_on_chunk_manager_chunk_changed"]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cquhm3gli5y8p"]
 
 [ext_resource type="Texture2D" uid="uid://dgsvaep3x8qv7" path="res://Resources/Sprites/minimap_circle.png" id="1_tkls4"]
-[ext_resource type="Script" uid="uid://cx7ydmit03qx2" path="res://Scenes/minimap.gd" id="2_k0c8t"]
+[ext_resource type="Script" uid="uid://cx7ydmit03qx2" path="res://Scripts/minimap.gd" id="2_k0c8t"]
 [ext_resource type="Texture2D" uid="uid://dr88tmvh6ijmu" path="res://Resources/Sprites/player_pos_indicator.png" id="2_nfbsi"]
 
 [node name="Minimap" type="Sprite2D" unique_id=1168134264 node_paths=PackedStringArray("player_indicator")]

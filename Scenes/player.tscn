@@ -21,7 +21,7 @@ position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_4flbx")
 
 [node name="JumpBuffer" type="Timer" parent="." unique_id=105703494]
-wait_time = 0.1
+wait_time = 0.05
 one_shot = true
 
 [node name="CoyoteTime" type="Timer" parent="." unique_id=1416602106]
