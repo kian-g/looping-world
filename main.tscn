@@ -6,11 +6,16 @@
 [ext_resource type="Script" uid="uid://ce2gd7wdsjwki" path="res://minimap_ui.gd" id="5_5vw27"]
 [ext_resource type="PackedScene" uid="uid://cquhm3gli5y8p" path="res://Scenes/minimap.tscn" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://mb2mn1wsldk5" path="res://Resources/Sprites/ui_overlay.png" id="5_272bh"]
+[ext_resource type="Script" uid="uid://bm2xrdodxyjau" path="res://Scripts/terrain_generator.gd" id="5_kek77"]
 [ext_resource type="Script" uid="uid://bjf7rg353eruk" path="res://Scripts/chunk_manager.gd" id="5_lquwl"]
 
 [sub_resource type="GDScript" id="GDScript_1bvp3"]
 script/source = "extends Node2D
 "
+
+[sub_resource type="Curve" id="Curve_5vw27"]
+_data = [Vector2(0.1682243, 0), 0.0, 0.0, 0, 0, Vector2(0.19392523, 0.38684106), 0.0, 0.0, 0, 0, Vector2(1, 0.39714622), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [node name="Main" type="Node2D" unique_id=1837618447]
 script = SubResource("GDScript_1bvp3")
@@ -26,11 +31,17 @@ script = ExtResource("4_1bvp3")
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1278558693]
 tile_set = ExtResource("2_1bvp3")
 
-[node name="ChunkManager" type="Node2D" parent="." unique_id=549750319 node_paths=PackedStringArray("tile_map")]
+[node name="ChunkManager" type="Node2D" parent="." unique_id=549750319 node_paths=PackedStringArray("tile_map", "generator")]
 unique_name_in_owner = true
 script = ExtResource("5_lquwl")
 tile_map = NodePath("../Ground")
-map_width = 208
+generator = NodePath("../TerrainGenerator")
+
+[node name="TerrainGenerator" type="Node" parent="." unique_id=750264765]
+script = ExtResource("5_kek77")
+map_depth = 100
+cave_probability = SubResource("Curve_5vw27")
+metadata/_custom_type_script = "uid://bm2xrdodxyjau"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1404872802]
 layer = 10

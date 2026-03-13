@@ -15,6 +15,11 @@ func _ready() -> void:
 
 
 func _on_chunk_manager_chunk_changed(new_chunk_id: int) -> void:
+	if total_chunks <= 0:
+		total_chunks = chunk_manager.get_total_chunks()
+		if total_chunks <= 0:
+			return
+
 	current_chunk = new_chunk_id
 
 	# base_theta is 0 rad
